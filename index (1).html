@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171a13">
+<title>أبطال الأسبوع | ElKheta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--olive:#59613a;--olive2:#78804d;--black:#171a13;--beige:#eee5d2;--gold:#c9a85b;--gold2:#f1d99a;--muted:#b9b39f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#424a2b 0,#202319 42%,#11130f 100%);color:var(--beige);font-family:'Cairo',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(45deg,transparent 48%,#c9a85b 49%,transparent 50%),linear-gradient(-45deg,transparent 48%,#c9a85b 49%,transparent 50%);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 65%)}
+header{position:relative;padding:56px 20px 42px;text-align:center;overflow:hidden;border-bottom:1px solid #b99b5944}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #d1b46b33;border-radius:50%;top:-250px;left:calc(50% - 180px);box-shadow:0 0 0 22px #d1b46b0b,0 0 0 48px #d1b46b08}
+.crown{font-size:48px;filter:drop-shadow(0 8px 15px #d1ae5c55);margin-bottom:8px}
+.eyebrow{color:var(--gold2);font-size:12px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.3;margin:8px 0;color:#f2e7ce;font-weight:900;text-shadow:0 5px 24px #d4b96b33}
+h1 span{color:var(--gold2)}
+.subtitle{color:#d1c7b1;margin:8px auto 0;max-width:650px;font-size:15px}
+.rule{display:inline-flex;align-items:center;gap:12px;margin-top:25px;padding:10px 22px;border:1px solid #c8a85b77;border-radius:999px;background:#59613a55;color:#f3dfaa;font-weight:800;font-size:14px;box-shadow:0 8px 30px #0003}
+.rule b{font-size:19px}
+main{max-width:1180px;margin:auto;padding:30px 22px 70px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.count{color:#d8cfba;font-weight:700}.count strong{color:var(--gold2);font-size:22px}
+.search{background:#ffffff0b;border:1px solid #bba36a55;border-radius:14px;padding:11px 16px;color:#fff;font:inherit;width:min(100%,300px);outline:none}
+.search:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.student{position:relative;text-align:center;padding:22px 16px 18px;background:linear-gradient(145deg,#303526,#1c2018);border:1px solid #b99b594d;border-radius:18px;box-shadow:0 12px 28px #0003;transition:.25s;overflow:hidden}
+.student:before{content:"";position:absolute;inset:0 18% auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.student:hover{transform:translateY(-5px);border-color:#d8bd78;box-shadow:0 18px 38px #0005}
+.medal{width:48px;height:48px;margin:0 auto 10px;display:grid;place-items:center;border:1px solid #c7a85e88;border-radius:50%;background:radial-gradient(circle,#6b7044,#292e20);font-size:23px}
+.student h2{font-size:17px;margin:0 0 5px;color:#f3ead8;font-weight:800}
+.student p{margin:0 0 15px;color:#c5b995;font-size:12px}
+.open{border:1px solid #d1b56e;background:linear-gradient(135deg,#d8bd79,#9e7d3d);color:#1c2016;border-radius:10px;padding:8px 18px;font:800 13px 'Cairo';cursor:pointer}
+.open:hover{filter:brightness(1.08)}
+footer{text-align:center;color:#a9a38f;padding:22px;border-top:1px solid #b99b5933;font-size:12px}
+.modal{position:fixed;inset:0;background:#090b08ed;z-index:5;display:none;overflow:auto;padding:24px 14px;align-items:flex-start;justify-content:center}
+.modal.show{display:flex}
+.modal-inner{width:min(100%,900px);margin:auto}
+.modal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.action{border:1px solid #c9a85b;background:#59613a;color:#f6edda;border-radius:10px;padding:10px 18px;font:700 14px 'Cairo';cursor:pointer}
+.action.primary{background:linear-gradient(135deg,#e1c77f,#a98745);color:#191b13}
+.action.close{background:#272b20}
+.certificate{position:relative;aspect-ratio:1.414/1;background:linear-gradient(135deg,#f4ecd9,#e8dcc0);color:#25271c;padding:clamp(18px,4vw,42px);overflow:hidden;box-shadow:0 20px 70px #0008}
+.cert-border{position:absolute;inset:13px;border:2px solid #b99a51;pointer-events:none}
+.cert-border:before,.cert-border:after{content:"✦";position:absolute;color:#a88a48;font-size:23px;background:#eee5d2;padding:0 7px}
+.cert-border:before{top:-13px;left:50%;transform:translateX(-50%)}
+.cert-border:after{bottom:-13px;left:50%;transform:translateX(-50%)}
+.cert-corner{position:absolute;width:65px;height:65px;border-color:#697044;border-style:double}
+.tl{top:22px;left:22px;border-width:3px 0 0 3px}.tr{top:22px;right:22px;border-width:3px 3px 0 0}
+.bl{bottom:22px;left:22px;border-width:0 0 3px 3px}.br{bottom:22px;right:22px;border-width:0 3px 3px 0}
+.cert-content{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
+.cert-brand{font-size:13px;letter-spacing:4px;color:#687044;font-weight:900}
+.cert-cup{font-size:clamp(30px,5vw,52px);margin:5px 0;color:#a98745;filter:drop-shadow(0 3px 2px #a9874544)}
+.cert-title{font-family:'Amiri',serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:#303522;margin:0;line-height:1.25}
+.cert-sub{font-size:clamp(10px,1.6vw,15px);color:#68644f;margin:8px 0 2px}
+.cert-name{font-family:'Amiri',serif;font-size:clamp(25px,5vw,48px);font-weight:700;color:#687044;margin:8px 0;border-bottom:1px solid #b99a51;padding:0 15px 5px;max-width:90%;overflow-wrap:anywhere}
+.cert-message{font-size:clamp(10px,1.5vw,15px);color:#4b4b37;margin:7px 0}
+.cert-tag{margin-top:10px;padding:5px 18px;border:1px solid #b99a51;color:#75602f;font-weight:800;font-size:clamp(9px,1.3vw,13px)}
+.cert-sign{margin-top:12px;font-size:clamp(9px,1.3vw,13px);color:#777057}
+.cert-date{font-size:10px;color:#8a8066;margin-top:4px}
+.no-results{grid-column:1/-1;text-align:center;color:#d6c9a9;padding:35px}
+.sound-toggle{border:1px solid #c9a85b88;background:#343a27;color:#f3dfaa;border-radius:12px;padding:9px 14px;font:700 13px 'Cairo';cursor:pointer}
+.sound-toggle[aria-pressed="false"]{opacity:.7}
+#confettiLayer{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.confetti-piece{position:absolute;top:-18px;width:9px;height:15px;opacity:.95;animation:confettiFall var(--duration,2.6s) linear forwards;transform:rotate(var(--rotation,0deg))}
+@keyframes confettiFall{to{transform:translate3d(var(--drift,0px),110vh,0) rotate(760deg);opacity:.15}}
+.certificate.pop{animation:certificatePop .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes certificatePop{0%{transform:scale(.88);opacity:.4}70%{transform:scale(1.015)}100%{transform:scale(1);opacity:1}}
+.sound-note{font-size:11px;color:#c5b995;margin-top:8px;text-align:center}
+@media(max-width:600px){header{padding:40px 15px 30px}.rule{font-size:12px;padding:8px 13px}main{padding:24px 14px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.student{padding:17px 8px}.student h2{font-size:14px}.student p{font-size:10px}.open{padding:7px 12px;font-size:11px}.certificate{aspect-ratio:1/1.25}.cert-content{justify-content:center}.cert-border{inset:9px}.cert-corner{width:35px;height:35px}.tl{top:15px;left:15px}.tr{top:15px;right:15px}.bl{bottom:15px;left:15px}.br{bottom:15px;right:15px}}
+@media print{body *{visibility:hidden}.certificate,.certificate *{visibility:visible}.certificate{position:absolute;left:0;top:0;width:100%;height:auto;box-shadow:none}.modal{display:block!important;position:absolute;background:white;padding:0}.modal-actions{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="crown">♛</div>
+  <div class="eyebrow">ELKHETA · WEEKLY HONORS</div>
+  <h1>أبطال <span>الأسبوع</span></h1>
+  <p class="subtitle">التميز مش صدفة.. ده نتيجة تعب وإنجاز يستحق التقدير</p>
+  <div class="rule"><b>🏆</b> أبطال مش مراكمين ولا حصة واحدة <b>✦</b></div>
+</header>
+<main>
+  <div class="toolbar">
+    <div class="count">قائمة الأبطال <strong id="total">55</strong> طالب وطالبة</div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <input class="search" id="search" type="search" placeholder="ابحث عن اسم البطل..." aria-label="ابحث عن اسم البطل">
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 الأصوات مفعّلة</button>
+    </div>
+  </div>
+  <section class="grid" id="grid" aria-label="شهادات أبطال الأسبوع"></section>
+</main>
+<footer>ElKheta · كل إنجاز يستحق التقدير ✦</footer>
+
+<div id="confettiLayer" aria-hidden="true"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="شهادة تقدير">
+  <div class="modal-inner">
+    <div class="modal-actions">
+      <button class="action primary" id="download">⬇ تحميل الشهادة PNG</button>
+      <button class="action" id="pdf">▣ طباعة / حفظ PDF</button>
+      <button class="action close" id="close">إغلاق</button>
+    </div>
+    <div class="certificate" id="certificate">
+      <div class="cert-border"></div>
+      <div class="cert-corner tl"></div><div class="cert-corner tr"></div>
+      <div class="cert-corner bl"></div><div class="cert-corner br"></div>
+      <div class="cert-content">
+        <div class="cert-brand">ELKHETA</div>
+        <div class="cert-cup">♛</div>
+        <h2 class="cert-title">شهادة تقدير</h2>
+        <p class="cert-sub">تُمنح هذه الشهادة تقديرًا للتميز والالتزام والإنجاز خلال الأسبوع إلى</p>
+        <div class="cert-name" id="certName">اسم الطالب</div>
+        <p class="cert-message">بطل الأسبوع.. إنجازك إن مفيش عندك ولا حصة متراكمة!</p>
+        <div class="cert-tag">أنت من أبطال ElKheta 🏆</div>
+        <div class="cert-sign">إدارة المتابعة التعليمية</div>
+        <div class="cert-date">كل إنجاز يستحق التقدير</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const students = ["ياسين عثمان", "ياسين وليد", "عمر ربيع", "زياد امجد", "سعد محمد", "عبد الله محمد", "بلال محمود", "ايه محمد", "ميرال محمد", "يوسف علي انور", "اياد محمد", "مصطفي احمد", "خديجه محمد", "ايمن تامر", "رودينه حسن", "اسراء كليب", "قطز حمدي", "سلمي محمد سرور", "محمد وائل", "مريم صلاح", "رؤي اشرف", "شهد مسعد", "ياسمين هشام", "عمرو طاهر", "شذا صلاح", "امنيه صابر", "ايلاريا رامز", "جنا سعدالله", "عبد الرحمن محمود", "رنا بيشوي", "حبيبه محمود", "احمد مصطفي السيد", "عبد الرحمن صابر", "مؤمن محمد", "سلمي البنا", "اياد ماهر", "فريده علاء", "عمر وائل", "مايا خالد سيد", "زياد كريم", "بشاير ابراهيم", "ايمي عماد", "ايمان غنيم", "عمرو سيد", "وعد وليد", "مريم الامام", "ليان عبد المتعال", "نور احمد", "ادم احمد خليفه", "مريم الداودي", "انس اسماعيل", "مارتينا اشرف", "جني عصام", "يمني مدحت", "ريماس سامي"];
+const grid = document.getElementById('grid');
+const search = document.getElementById('search');
+const modal = document.getElementById('modal');
+const certName = document.getElementById('certName');
+let activeStudent = '';
+
+function render(list){
+  grid.innerHTML = '';
+  if(!list.length){grid.innerHTML='<div class="no-results">مفيش اسم مطابق لبحثك.</div>';return;}
+  list.forEach((name)=>{
+    const card=document.createElement('article');
+    card.className='student';
+    const medal=document.createElement('div'); medal.className='medal'; medal.textContent='♛';
+    const title=document.createElement('h2'); title.textContent=name;
+    const desc=document.createElement('p'); desc.textContent='بطل الأسبوع · بدون حصص متراكمة';
+    const btn=document.createElement('button'); btn.className='open'; btn.textContent='عرض الشهادة';
+    btn.addEventListener('click',()=>openCertificate(name));
+    card.append(medal,title,desc,btn); grid.append(card);
+  });
+}
+let soundEnabled = true;
+let audioContext = null;
+
+function playCelebration(){
+  if(!soundEnabled) return;
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    audioContext = audioContext || new AudioCtx();
+    if(audioContext.state === 'suspended') audioContext.resume();
+    const now = audioContext.currentTime;
+    // A short, bright three-note celebratory chime generated locally (no audio download).
+    const notes = [659.25, 830.61, 987.77, 1318.51];
+    notes.forEach((frequency, index)=>{
+      const start = now + index * 0.13;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.13, start + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.48);
+      oscillator.connect(gain); gain.connect(audioContext.destination);
+      oscillator.start(start); oscillator.stop(start + 0.5);
+    });
+  }catch(error){ /* Sound is optional; the certificate still opens normally. */ }
+}
+
+function launchConfetti(){
+  const layer = document.getElementById('confettiLayer');
+  const colors = ['#d9bd73','#f4e8c8','#78804d','#b99a51','#ffffff'];
+  layer.innerHTML = '';
+  for(let i=0;i<85;i++){
+    const piece=document.createElement('i');
+    piece.className='confetti-piece';
+    piece.style.left=(Math.random()*100)+'%';
+    piece.style.background=colors[i%colors.length];
+    piece.style.setProperty('--duration',(2.1+Math.random()*1.7)+'s');
+    piece.style.setProperty('--drift',((Math.random()-.5)*240)+'px');
+    piece.style.setProperty('--rotation',(Math.random()*180)+'deg');
+    piece.style.animationDelay=(Math.random()*.45)+'s';
+    layer.appendChild(piece);
+  }
+  window.setTimeout(()=>{layer.innerHTML='';},4500);
+}
+
+function openCertificate(name){
+  activeStudent=name;
+  certName.textContent=name;
+  modal.classList.add('show');
+  document.body.style.overflow='hidden';
+  const certificate=document.getElementById('certificate');
+  certificate.classList.remove('pop');
+  void certificate.offsetWidth;
+  certificate.classList.add('pop');
+  playCelebration();
+  launchConfetti();
+}
+function closeModal(){modal.classList.remove('show');document.body.style.overflow='';}
+search.addEventListener('input',()=>render(students.filter(n=>n.includes(search.value.trim()))));
+document.getElementById('close').addEventListener('click',closeModal);
+document.getElementById('soundToggle').addEventListener('click',()=>{
+  soundEnabled=!soundEnabled;
+  const toggle=document.getElementById('soundToggle');
+  toggle.textContent=soundEnabled?'🔊 الأصوات مفعّلة':'🔇 الأصوات متوقفة';
+  toggle.setAttribute('aria-pressed',String(soundEnabled));
+  if(soundEnabled) playCelebration();
+});
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('download').addEventListener('click',async()=>{
+  if(!window.html2canvas){alert('تعذر تحميل أداة إنشاء الصورة. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.');return;}
+  const btn=document.getElementById('download'); btn.disabled=true; btn.textContent='جاري تجهيز الشهادة...';
+  try{
+    await document.fonts.ready;
+    const canvas=await html2canvas(document.getElementById('certificate'),{scale:3,backgroundColor:null,useCORS:true});
+    const link=document.createElement('a');
+    link.download='شهادة تقدير - '+activeStudent+'.png';
+    link.href=canvas.toDataURL('image/png'); link.click();
+  }catch(err){alert('حصلت مشكلة أثناء تجهيز الشهادة. جرّب مرة أخرى.');}
+  finally{btn.disabled=false;btn.textContent='⬇ تحميل الشهادة PNG';}
+});
+document.getElementById('pdf').addEventListener('click',()=>window.print());
+document.getElementById('total').textContent=students.length;
+render(students);
+</script>
+</body>
+</html>
